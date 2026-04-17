@@ -44,20 +44,20 @@ function palette(sentiment: Sentiment) {
   }
 }
 
-export function PostCard({ post }: { post: Post }) {
-  const sentiment = sentimentOf(post);
+export function PostCard({ postData }: { postData: Post }) {
+  const sentiment = sentimentOf(postData);
   const ui = palette(sentiment);
-  const text = post.text || "No text available";
-  const _confidence = post.sentiment?.confidence ?? 0;
-  const probs = post.sentiment?.probabilities;
-  const authorShort = post.author ? post.author.slice(-8) : "unknown";
+  const text = postData.text || "No text available";
+  const _confidence = postData.sentiment?.confidence ?? 0;
+  const probs = postData.sentiment?.probabilities;
+  const authorShort = postData.author ? postData.author.slice(-8) : "unknown";
 
   // Format the timestamp with useMemo to avoid recalculating on every render
   const timeAgo = useMemo(() => {
-    if (!post.created_at) return "now";
+    if (!postData.created_at) return "now";
 
     const now = new Date();
-    const created = new Date(post.created_at);
+    const created = new Date(postData.created_at);
     const diffMs = now.getTime() - created.getTime();
     const diffSecs = Math.floor(diffMs / 1000);
     const diffMins = Math.floor(diffSecs / 60);
@@ -69,7 +69,7 @@ export function PostCard({ post }: { post: Post }) {
     if (diffMins < 60) return `${diffMins}m`;
     if (diffHours < 24) return `${diffHours}h`;
     return `${diffDays}d`;
-  }, [post.created_at]);
+  }, [postData.created_at]);
 
   const positivePct = probs ? Math.round(probs.positive * 100) : 0;
   const neutralPct = probs ? Math.round(probs.neutral * 100) : 0;
@@ -131,12 +131,12 @@ export function PostCard({ post }: { post: Post }) {
               </div>
 
               {/* Topics pills - show if available */}
-              {post.topics &&
-              (post.topics.topics.length > 0 || post.topics.top_topic) ? (
+              {postData.topics &&
+              (postData.topics.topics.length > 0 || postData.topics.top_topic) ? (
                 <div className="flex items-center gap-1.5 flex-wrap min-w-0">
-                  {post.topics.topics.length > 0 ? (
+                  {postData.topics.topics.length > 0 ? (
                     <>
-                      {post.topics.topics.slice(0, 3).map((topic) => (
+                      {postData.topics.topics.slice(0, 3).map((topic) => (
                         <div
                           key={topic}
                           className="flex items-center gap-1 px-2 py-0.5 rounded-md bg-surface-tertiary border border-border flex-shrink-0"
@@ -146,16 +146,16 @@ export function PostCard({ post }: { post: Post }) {
                           </span>
                         </div>
                       ))}
-                      {post.topics.topics.length > 3 && (
+                      {postData.topics.topics.length > 3 && (
                         <span className="text-xs text-text-tertiary flex-shrink-0">
-                          +{post.topics.topics.length - 3} more
+                          +{postData.topics.topics.length - 3} more
                         </span>
                       )}
                     </>
-                  ) : post.topics.top_topic ? (
+                  ) : postData.topics.top_topic ? (
                     <div className="flex items-center gap-1 px-2 py-0.5 rounded-md bg-surface-tertiary border border-border flex-shrink-0">
                       <span className="text-xs text-text-secondary capitalize whitespace-nowrap">
-                        {post.topics.top_topic
+                        {postData.topics.top_topic
                           .replace(/_/g, " ")
                           .replace(/&/g, "and")}
                       </span>
