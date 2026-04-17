@@ -1,6 +1,6 @@
 export interface SentimentData {
   sentiment: "positive" | "negative" | "neutral";
-  confidence: number;
+  score: number;
   probabilities: {
     positive: number;
     negative: number;
