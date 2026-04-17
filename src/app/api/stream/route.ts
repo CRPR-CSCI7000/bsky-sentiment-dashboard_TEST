@@ -99,7 +99,7 @@ export async function GET(request: Request) {
                 const data = JSON.parse(sc.decode(msg.data)) as Post;
 
                 // Send the post data as SSE
-                const sseData = `data: ${JSON.stringify(data)}\n\n`;
+                const sseData = `event: post\ndata: ${JSON.stringify(data)}\n\n`;
                 controller.enqueue(encoder.encode(sseData));
 
                 // Ordered consumers don't need manual ack
